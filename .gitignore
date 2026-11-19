@@ -1,0 +1,22 @@
+# Secretos y sesión: nunca al repo
+.env
+.env.*
+*.storage.json
+# Claves SSH o TLS (la de la VM vive en ~/.ssh, nunca aquí)
+*.pem
+*.key
+*.ppk
+id_rsa*
+id_ed25519*
+
+# Datos locales
+data/
+debug/
+logs/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+

@@ -1,0 +1,29 @@
+# gymbot en una VM (Azure, Oracle u otra). Uso, desde la raíz del código:
+#   docker compose -f deploy/compose.yaml up -d --build
+# Una sola instancia a la vez: dos bots con el mismo token chocan en Telegram.
+services:
+  gymbot:
+    build: ..
+    image: gymbot:local
+    restart: unless-stopped   # vuelve solo tras un fallo o un reinicio de la VM
+    init: true                # recoge procesos huérfanos de Chromium
+    shm_size: 512m            # Chromium necesita más memoria compartida que los 64 MB por defecto
+    environment:
+      # El fichero de secretos se lee con python-dotenv (igual que en el PC). No se usa
+      # `env_file:` porque Compose y dotenv no tratan igual las comillas de una contraseña.
+      GYMBOT_ENV_FILE: /run/secrets/gymbot.env
+    volumes:
+      - /etc/gymbot/env:/run/secrets/gymbot.env:ro   # fuera del repo, permisos 600
+      - gymbot-state:/state     # sesión de la web, freno de logins y cerrojo
+      - gymbot-data:/data       # SQLite (estado y registros) y exportaciones
+      - gymbot-debug:/app/debug # capturas de errores: pueden tener datos personales
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  gymbot-state:
+  gymbot-data:
+  gymbot-debug:

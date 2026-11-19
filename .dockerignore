@@ -1,0 +1,17 @@
+# Nada de secretos, datos personales ni cosas locales dentro de la imagen.
+.git
+.venv
+.claude
+**/__pycache__
+.pytest_cache
+.env
+.env.*
+*.storage.json
+data/
+debug/
+logs/
+recon/
+tests/
+tools/
+deploy/
+*.md

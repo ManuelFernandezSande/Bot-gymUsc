@@ -1,0 +1,4 @@
+# Scripts que se ejecutan en Linux (la VM): siempre con finales de línea LF.
+*.sh text eol=lf
+Dockerfile text eol=lf
+*.yaml text eol=lf
